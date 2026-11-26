@@ -21,7 +21,8 @@ def exibir_menu():
   print("1 - Cadastrar usuário:")
   print("2 - Listar usuário:")
   print("3 - Buscar usuário por nome:")
-  print("4 - Remover usuário:")
+  print("4 - Editar usuário:")
+  print("5 - Remover usuário:")
   print("0 - Sair")
 
 def cadastrar_usuario(usuarios):
@@ -105,6 +106,80 @@ def buscar_usuario(usuarios):
       f"E-mail: {usuario['e-mail']}"
       )
 
+def editar_usuario(usuarios):
+    if not usuarios:
+        print("Nenhum usuário cadastrado!")
+        return
+
+    def campo_nome(usuario):
+        while True:
+            novo_nome = input("Digite o novo nome: ").strip()
+            if novo_nome:
+                usuario["nome"] = novo_nome
+                return
+            print("ERRO: o nome não pode ser vazio.")
+
+    def campo_idade(usuario):
+        while True:
+            try:
+                nova_idade = int(input("Digite a nova idade: "))
+            except ValueError:
+                print("ERRO: digite um número válido para a idade.")
+                continue
+            if nova_idade > 0:
+                usuario["idade"] = nova_idade
+                return
+            print("ERRO: digite um número positivo.")
+
+    def campo_email(usuario):
+        while True:
+            novo_email = input("Digite o novo e-mail: ").lower().strip()
+            if "@" in novo_email and "." in novo_email:
+                usuario["e-mail"] = novo_email
+                return
+            print("\nERRO: e-mail inválido. Tente novamente.")
+
+    while True:
+        listar_usuarios(usuarios)
+
+        try:
+            indice = int(input("\nDigite o índice do usuário que deseja editar: "))
+        except ValueError:
+            print("ERRO: digite um número inteiro.")
+            continue
+
+        if not 1 <= indice <= len(usuarios):
+            print(f"ERRO: digite um valor entre 1 e {len(usuarios)}.")
+            continue
+
+        usuario = usuarios[indice - 1]
+
+        campo = input("Digite o campo que deseja editar (nome/idade/email/tudo): ").lower().strip()
+        match campo:
+            case "nome":
+                campo_nome(usuario)
+            case "idade":
+                campo_idade(usuario)
+            case "email":
+                campo_email(usuario)
+            case "tudo":
+                campo_nome(usuario)
+                campo_idade(usuario)
+                campo_email(usuario)
+            case _:
+                print("\nERRO: opção inexistente.")
+                continue
+
+        salvar_usuarios(usuarios)
+        print(f"\n{indice}. Nome: {usuario['nome']} | "
+              f"Idade: {usuario['idade']} | "
+              f"E-mail: {usuario['e-mail']}")
+
+        if input("\nDeseja editar mais algum usuário? (s/n) ").lower().strip() != "s":
+            break
+
+    print("Encerrando edição...")
+
 def remover_usuario(usuarios):
   print("\n--- Remover Usuários: ---")
 
@@ -155,6 +230,8 @@ def main():
       case 3:
         buscar_usuario(usuarios)
       case 4:
+        editar_usuario(usuarios)
+      case 5:
         remover_usuario(usuarios)
       case 0:
         print("\nEncerrando o sistema...")
