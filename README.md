@@ -1,85 +1,97 @@
 # 👤 Sistema de Cadastro de Usuários (CRUD - CLI)
 
-Projeto desenvolvido em **Python**, com persistência de dados em **JSON**, implementando operações fundamentais de um sistema CRUD em ambiente de linha de comando (CLI).
+Aplicação de linha de comando desenvolvida em **Python** para cadastrar, consultar, editar e remover usuários, com persistência de dados em **JSON**.
 
-O objetivo deste projeto é aplicar lógica de programação, manipulação de dados estruturados e boas práticas de organização de código, simulando o funcionamento de um sistema real de cadastro.
+O projeto tem finalidade educacional e de portfólio: praticar lógica de programação, manipulação de dados estruturados e organização de código.
 
 ---
 
 ## 📸 Preview do Projeto
 
 <p align="center">
-  <img src="assets/preview.png" width="600">
-  <img src="assets/preview-remove-user.png" width="600">
+  <img src="assets/preview.png" alt="Menu principal do sistema" width="600">
 </p>
 
 ---
 
 ## 🚀 Funcionalidades
 
-- Carregamento automático de usuários via arquivo JSON
-- Cadastro de novos usuários
-- Listagem completa de usuários cadastrados
-- Busca por nome ou parte do nome
-- Remoção de usuários
-- Persistência automática após alterações
-- Tratamento de exceções para entradas inválidas
-- Estrutura modular com funções organizadas
+| Operação | Funcionalidade |
+|---|---|
+| Create | Cadastro de usuários com nome, idade e e-mail |
+| Read | Listagem de todos os usuários |
+| Read | Busca por nome completo ou parcial, sem diferenciar maiúsculas de minúsculas |
+| Update | Edição do nome, da idade, do e-mail ou de todos os campos |
+| Delete | Remoção de usuários pelo número exibido na lista |
 
-## 🧠 Conceitos Aplicados
+### Validações
 
-- Estruturas de dados (listas e dicionários)
-- Manipulação de arquivos JSON
-- Persistência de dados
-- Tratamento de exceções (try/except)
-- Modularização de funções
-- Versionamento com Git
+- O nome não pode ser vazio.
+- A idade deve ser um número inteiro maior que zero.
+- O e-mail deve conter `@` e `.` (validação básica).
+- Opções de menu e números de usuário inválidos são recusados com uma mensagem de erro.
 
-Organização de projeto em diretórios
+---
+
+## 🛠️ Tecnologias e Conceitos
+
+- **Python**, usando apenas a biblioteca padrão (`json` e `os`)
+- **JSON** para persistência dos dados
+- Listas, dicionários e funções
+- Estruturas `match/case`
+- Tratamento de exceções com `try/except`
+- **Git** e **GitHub** para versionamento
+
+---
 
 ## 📂 Estrutura do Projeto
 
-```bash
-📁 sistema_de_cadastro_de_usuario/
-│
+```text
+sistema_de_cadastro_de_usuario/
 ├── assets/
-│   ├── preview.png
-│   └── preview-remove-user.png
-│
-├── dados/
-│   └── usuarios.json
-│
+│   └── preview.png
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 ├── requirements.txt
 └── sistema-cadastro-usuarios.py
-
 ```
 
 ---
 
-## 💻 Como Clonar e Executar o Projeto
+## 💻 Como Executar
 
-### 1️⃣ Clonar o Repositório
+### Requisitos
 
-Abra o terminal e execute:
+- **Python 3.10 ou superior** (necessário para o `match/case`)
+- **Git**, para clonar o repositório
+
+### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/thevinisantos/sistema_de_cadastro_de_usuario.git
-```
-
-### 2️⃣ Acessar a Pasta do Projeto
-
-Acessar pasta do projeto:
-
-```bash
 cd sistema_de_cadastro_de_usuario
 ```
 
-### 3️⃣ Executar o projeto
+### 2. Criar e ativar o ambiente virtual (opcional)
 
-Certifique-se de ter o **Python** instalado em sua máquina.
+O projeto não possui dependências externas, mas o ambiente virtual mantém o desenvolvimento isolado.
+
+**Linux/macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Executar a aplicação
 
 **Linux/macOS:**
 
@@ -89,24 +101,74 @@ python3 sistema-cadastro-usuarios.py
 
 **Windows:**
 
-```bash
+```powershell
 python sistema-cadastro-usuarios.py
 ```
 
-Observação: Caso o arquivo **dados/usuarios.json** não exista, ele será criado automaticamente durante a execução do sistema.
+---
+
+## 🧭 Exemplo de Uso
+
+Menu principal:
+
+```text
+--- Sistema de Cadastro de Usuários ---
+
+1 - Cadastrar usuário:
+2 - Listar usuário:
+3 - Buscar usuário por nome:
+4 - Editar usuário:
+5 - Remover usuário:
+0 - Sair
+
+Escolha a opção desejada:
+```
+
+Cadastro (opção `1`):
+
+```text
+--- Cadastro de Usuário: ---
+
+Digite o seu nome: Ana Souza
+Digite a sua idade: 21
+Digite o seu e-mail: ana@email.com
+
+Usuário cadastrado com êxito!
+```
+
+---
+
+## 💾 Persistência dos Dados
+
+Os registros são salvos em `dados/usuarios.json`. A pasta e o arquivo são criados automaticamente no primeiro salvamento, e o arquivo de dados não é versionado no Git.
+
+```json
+[
+  {
+    "nome": "Ana Souza",
+    "idade": 21,
+    "e-mail": "ana@email.com"
+  }
+]
+```
+
+> **Atenção:** se o arquivo JSON estiver corrompido, o sistema inicia com a lista vazia, e o próximo salvamento sobrescreve o conteúdo anterior.
 
 ---
 
 ## 🔄 Melhorias Futuras
 
-- Refatoração
-- Implementação da funcionalidade de atualização (Update)
-- Aplicação de Programação Orientada a Objetos (OOP)
-- Transformação do sistema em API REST (FastAPI)
+- Tratar o arquivo JSON corrompido sem risco de perda de dados
+- Refatorar o código e centralizar validações repetidas
+- Adicionar testes
+- Avaliar o uso de Programação Orientada a Objetos
+- Criar uma API REST com FastAPI
+- Substituir o JSON por um banco de dados relacional
+- Containerizar a aplicação com Docker
 
 ---
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT.  
+Este projeto está sob a licença MIT.
 Consulte o arquivo [LICENSE](LICENSE) para mais informações.
