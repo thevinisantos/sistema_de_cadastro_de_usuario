@@ -1,21 +1,21 @@
 import json
 import os
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SAVE_TO = os.path.join(BASE_DIR, "dados", "usuarios.json")
+DIRETORIO_BASE = os.path.dirname(os.path.abspath(__file__))
+CAMINHO_ARQUIVO_USUARIOS = os.path.join(DIRETORIO_BASE, "dados", "usuarios.json")
 
 
 def carregar_usuarios():
     try:
-        with open(SAVE_TO, "r", encoding="utf-8") as arquivo:
+        with open(CAMINHO_ARQUIVO_USUARIOS, "r", encoding="utf-8") as arquivo:
             return json.load(arquivo)
     except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 
 def salvar_usuarios(usuarios):
-    os.makedirs(os.path.dirname(SAVE_TO), exist_ok=True)
-    with open(SAVE_TO, "w", encoding="utf-8") as arquivo:
+    os.makedirs(os.path.dirname(CAMINHO_ARQUIVO_USUARIOS), exist_ok=True)
+    with open(CAMINHO_ARQUIVO_USUARIOS, "w", encoding="utf-8") as arquivo:
         json.dump(usuarios, arquivo, ensure_ascii=False, indent=2)
 
 
@@ -90,8 +90,8 @@ def buscar_usuario(usuarios):
         return
 
     while True:
-        usuarioNome = input("Digite o nome do usuário ou parte dele: ").strip().lower()
-        if usuarioNome:
+        nome_buscado = input("Digite o nome do usuário ou parte dele: ").strip().lower()
+        if nome_buscado:
             break
         else:
             print("ERRO: o nome não pode ser vazio")
@@ -99,7 +99,7 @@ def buscar_usuario(usuarios):
     encontrados = []
 
     for usuario in usuarios:
-        if usuarioNome in usuario["nome"].lower():
+        if nome_buscado in usuario["nome"].lower():
             encontrados.append(usuario)
 
     if not encontrados:
